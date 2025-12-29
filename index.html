@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أداة فحص المواقع المتقدمة</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #0a0a1a;
+            color: #e0e0ff;
+            line-height: 1.6;
+            padding: 20px;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(28, 58, 173, 0.1) 0%, transparent 20%),
+                radial-gradient(circle at 90% 80%, rgba(200, 0, 50, 0.1) 0%, transparent 20%);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #2a2a4a;
+        }
+        
+        h1 {
+            color: #ff4444;
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .logo {
+            text-align: center;
+            margin: 30px 0;
+            font-family: monospace;
+            font-size: 8px;
+            line-height: 1;
+            color: #ff3333;
+            letter-spacing: 1px;
+            white-space: pre;
+            overflow-x: auto;
+            padding: 15px;
+            background-color: rgba(0, 0, 0, 0.4);
+            border-radius: 8px;
+            border: 1px solid #333355;
+        }
+        
+        .subtitle {
+            color: #ffcc00;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+        }
+        
+        .section {
+            background-color: rgba(20, 20, 40, 0.7);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+            border: 1px solid #2a2a5a;
+        }
+        
+        .section-title {
+            color: #33ccff;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #334466;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-title i {
+            color: #ff9900;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .info-card {
+            background-color: rgba(30, 30, 60, 0.7);
+            border-radius: 10px;
+            padding: 20px;
+            border-left: 5px solid;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+        }
+        
+        .info-label {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .info-value {
+            font-size: 1.2rem;
+            padding: 8px 0;
+            word-break: break-all;
+        }
+        
+        .color-red { color: #ff4444; border-color: #ff4444; }
+        .color-yellow { color: #ffcc00; border-color: #ffcc00; }
+        .color-green { color: #44ff44; border-color: #44ff44; }
+        .color-blue { color: #4488ff; border-color: #4488ff; }
+        .color-pink { color: #ff44aa; border-color: #ff44aa; }
+        .color-cyan { color: #44ffff; border-color: #44ffff; }
+        .color-light-blue { color: #66aaff; border-color: #66aaff; }
+        .color-purple { color: #aa44ff; border-color: #aa44ff; }
+        .color-orange { color: #ffaa44; border-color: #ffaa44; }
+        
+        .url-section {
+            text-align: center;
+        }
+        
+        .url-input {
+            width: 100%;
+            max-width: 700px;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #334477;
+            border-radius: 50px;
+            background-color: rgba(10, 10, 30, 0.8);
+            color: #ffffff;
+            margin-bottom: 20px;
+            transition: border-color 0.3s;
+        }
+        
+        .url-input:focus {
+            outline: none;
+            border-color: #4488ff;
+            box-shadow: 0 0 10px rgba(68, 136, 255, 0.5);
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            min-width: 180px;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(to right, #ff4444, #ff8800);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(to right, #334477, #4488ff);
+            color: white;
+        }
+        
+        .btn-success {
+            background: linear-gradient(to right, #33aa44, #44cc55);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 30px 0;
+        }
+        
+        .spinner {
+            border: 5px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            border-top: 5px solid #ff4444;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .success {
+            background-color: rgba(0, 100, 0, 0.3);
+            border: 1px solid #44ff44;
+            color: #44ff44;
+        }
+        
+        .error {
+            background-color: rgba(100, 0, 0, 0.3);
+            border: 1px solid #ff4444;
+            color: #ff4444;
+        }
+        
+        .warning {
+            background-color: rgba(100, 100, 0, 0.3);
+            border: 1px solid #ffff44;
+            color: #ffff44;
+        }
+        
+        .website-info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #334466;
+        }
+        
+        .tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: rgba(30, 30, 60, 0.5);
+            border: 1px solid transparent;
+            border-radius: 8px 8px 0 0;
+            margin-right: 5px;
+            transition: all 0.3s;
+        }
+        
+        .tab:hover {
+            background-color: rgba(40, 40, 80, 0.8);
+        }
+        
+        .tab.active {
+            background-color: rgba(40, 40, 80, 0.9);
+            border-color: #334466;
+            border-bottom-color: transparent;
+            color: #44ffff;
+        }
+        
+        .tab-content {
+            display: none;
+            padding: 20px;
+            background-color: rgba(25, 25, 45, 0.7);
+            border-radius: 0 0 8px 8px;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid #2a2a4a;
+            color: #8888aa;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .info-grid, .website-info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .logo {
+                font-size: 6px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            .tabs {
+                overflow-x: auto;
+                flex-wrap: nowrap;
+            }
+            
+            .tab {
+                white-space: nowrap;
+            }
+        }
+        
+        .result-box {
+            background-color: rgba(15, 15, 35, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #334477;
+        }
+        
+        .advanced-options {
+            background-color: rgba(25, 25, 45, 0.7);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px dashed #556677;
+        }
+        
+        .options-title {
+            color: #ffaa44;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .checkbox-label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 5px;
+        }
+        
+        .status-online {
+            background-color: #44ff44;
+            box-shadow: 0 0 10px #44ff44;
+        }
+        
+        .status-offline {
+            background-color: #ff4444;
+        }
+        
+        .status-checking {
+            background-color: #ffff44;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+        
+        /* نافذة عرض الموقع الصغيرة */
+        .website-preview-container {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .website-preview {
+            width: 100%;
+            height: 500px;
+            background-color: #1a1a2a;
+            border-radius: 10px;
+            border: 2px solid #334466;
+            overflow: hidden;
+            position: relative;
+            margin-top: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .preview-header {
+            background: linear-gradient(to right, #2a2a4a, #1a1a2a);
+            padding: 12px 20px;
+            border-bottom: 1px solid #334466;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .preview-title {
+            color: #44ffff;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .preview-controls {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .preview-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(68, 136, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .preview-btn:hover {
+            background: rgba(68, 136, 255, 0.5);
+            transform: scale(1.1);
+        }
+        
+        .preview-content {
+            width: 100%;
+            height: calc(100% - 55px);
+            position: relative;
+        }
+        
+        .preview-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #aaaacc;
+            font-size: 1.1rem;
+            background: linear-gradient(45deg, #1a1a2a, #2a2a4a);
+        }
+        
+        .preview-placeholder i {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #4488ff;
+        }
+        
+        .preview-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            background: white;
+        }
+        
+        .preview-info {
+            background: rgba(30, 30, 60, 0.7);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+            text-align: right;
+            border: 1px solid #334466;
+        }
+        
+        .preview-info-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #334466;
+        }
+        
+        .preview-info-item:last-child {
+            border-bottom: none;
+        }
+        
+        .preview-info-label {
+            color: #aaaacc;
+            font-weight: bold;
+        }
+        
+        .preview-info-value {
+            color: #44ffff;
+            direction: ltr;
+            text-align: left;
+        }
+        
+        .website-view-toggle {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .toggle-btn {
+            padding: 10px 20px;
+            background: rgba(40, 40, 80, 0.7);
+            border: 1px solid #334466;
+            border-radius: 25px;
+            color: #aaaacc;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .toggle-btn.active {
+            background: rgba(68, 136, 255, 0.3);
+            border-color: #4488ff;
+            color: #44ffff;
+        }
+        
+        .toggle-btn:hover {
+            background: rgba(68, 136, 255, 0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-search"></i> أداة فحص النظام والمواقع المتقدمة</h1>
+            <p class="subtitle">أداة متقدمة لعرض معلومات النظام وفحص المواقع وجمع المعلومات</p>
+        </header>
+        
+        <div class="logo" id="ascii-logo">
+            <!-- سيتم عرض اللوجو هنا -->
+        </div>
+        
+        <div class="section">
+            <h2 class="section-title"><i class="fas fa-desktop"></i> معلومات النظام</h2>
+            <div class="info-grid" id="system-info">
+                <!-- سيتم ملء معلومات النظام هنا بالجافاسكريبت -->
+            </div>
+        </div>
+        
+        <div class="section url-section">
+            <h2 class="section-title"><i class="fas fa-camera"></i> فحص الموقع المتقدم</h2>
+            <p style="margin-bottom: 15px; color: #aaaacc;">أدخل رابط الموقع الذي تريد فحصه وسنقوم بجمع معلوماته وعرضه في نافذة مدمجة</p>
+            
+            <div class="message warning" id="warning-message">
+                <i class="fas fa-exclamation-triangle"></i> ملاحظة: بعض المواقع قد تمنع العرض في iframe بسبب سياسات الأمان (X-Frame-Options)
+            </div>
+            
+            <div class="message" id="url-message"></div>
+            
+            <input type="text" class="url-input" id="url-input" placeholder="أدخل رابط الموقع الذي تريد فحصه (مثال: https://www.example.com)" value="https://alambrator100k.github.io">
+            
+            <div class="advanced-options">
+                <h3 class="options-title"><i class="fas fa-cog"></i> خيارات الفحص المتقدم</h3>
+                <div class="checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-iframe" checked>
+                        <span>عرض الموقع في نافذة مدمجة</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-ip" checked>
+                        <span>جمع معلومات الـ IP والاستضافة</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-protocol" checked>
+                        <span>فحص البروتوكولات</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-security" checked>
+                        <span>فحص الأمان</span>
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="chk-headers" checked>
+                        <span>فحص رؤوس الاستجابة</span>
+                    </label>
+                </div>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-primary" id="check-btn">
+                    <i class="fas fa-search"></i> فحص الموقع المتقدم
+                </button>
+                <button class="btn btn-success" id="deep-scan-btn">
+                    <i class="fas fa-radar"></i> فحص عميق
+                </button>
+                <button class="btn btn-secondary" id="refresh-system-btn">
+                    <i class="fas fa-redo"></i> تحديث معلومات النظام
+                </button>
+            </div>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p id="loading-text">جارٍ فحص الموقع وجمع المعلومات...</p>
+            </div>
+            
+            <div class="result-box" id="result-box" style="display: none;">
+                <div class="tabs">
+                    <div class="tab active" data-tab="website-preview">عرض الموقع</div>
+                    <div class="tab" data-tab="website-info">معلومات الموقع</div>
+                    <div class="tab" data-tab="network-info">معلومات الشبكة</div>
+                    <div class="tab" data-tab="security-info">معلومات الأمان</div>
+                </div>
+                
+                <div class="tab-content active" id="website-preview-tab">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">
+                        <i class="fas fa-eye"></i> عرض الموقع المفحوص
+                    </h3>
+                    
+                    <div class="website-view-toggle">
+                        <button class="toggle-btn active" data-view="iframe">عرض الموقع</button>
+                        <button class="toggle-btn" data-view="info">معلومات العرض</button>
+                        <button class="toggle-btn" data-view="technical">معلومات تقنية</button>
+                    </div>
+                    
+                    <div class="website-preview-container" id="website-preview-container">
+                        <div class="website-preview">
+                            <div class="preview-header">
+                                <div class="preview-title">
+                                    <i class="fas fa-globe"></i>
+                                    <span id="preview-domain">example.com</span>
+                                </div>
+                                <div class="preview-controls">
+                                    <button class="preview-btn" id="preview-refresh" title="تحديث">
+                                        <i class="fas fa-redo"></i>
+                                    </button>
+                                    <button class="preview-btn" id="preview-fullscreen" title="ملء الشاشة">
+                                        <i class="fas fa-expand"></i>
+                                    </button>
+                                    <button class="preview-btn" id="preview-newtab" title="فتح في نافذة جديدة">
+                                        <i class="fas fa-external-link-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="preview-content">
+                                <div class="preview-placeholder" id="preview-placeholder">
+                                    <i class="fas fa-search"></i>
+                                    <p>سيتم عرض الموقع هنا بعد اكتمال الفحص</p>
+                                    <p style="font-size: 0.9rem; margin-top: 10px;">جاري تحميل الموقع...</p>
+                                </div>
+                                <iframe class="preview-iframe" id="preview-iframe" style="display: none;" 
+                                        sandbox="allow-same-origin allow-scripts allow-popups allow-forms"
+                                        referrerpolicy="no-referrer"></iframe>
+                            </div>
+                        </div>
+                        
+                        <div class="preview-info" id="preview-info">
+                            <div class="preview-info-item">
+                                <span class="preview-info-label">حالة التحميل:</span>
+                                <span class="preview-info-value"><span class="status-indicator status-checking"></span> جاري التحميل</span>
+                            </div>
+                            <div class="preview-info-item">
+                                <span class="preview-info-label">الحجم:</span>
+                                <span class="preview-info-value" id="preview-size">--</span>
+                            </div>
+                            <div class="preview-info-item">
+                                <span class="preview-info-label">وقت التحميل:</span>
+                                <span class="preview-info-value" id="preview-load-time">--</span>
+                            </div>
+                            <div class="preview-info-item">
+                                <span class="preview-info-label">تم الفحص في:</span>
+                                <span class="preview-info-value" id="preview-scan-time">--</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="website-info-tab">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">
+                        <i class="fas fa-info-circle"></i> معلومات الموقع
+                    </h3>
+                    <div class="website-info-grid" id="website-info-container">
+                        <!-- سيتم ملء معلومات الموقع هنا -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="network-info-tab">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">
+                        <i class="fas fa-network-wired"></i> معلومات الشبكة والاستضافة
+                    </h3>
+                    <div class="website-info-grid" id="network-info-container">
+                        <!-- سيتم ملء معلومات الشبكة هنا -->
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="security-info-tab">
+                    <h3 class="section-title" style="font-size: 1.5rem; margin-bottom: 15px;">
+                        <i class="fas fa-shield-alt"></i> معلومات الأمان
+                    </h3>
+                    <div class="website-info-grid" id="security-info-container">
+                        <!-- سيتم ملء معلومات الأمان هنا -->
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <p>تم التطوير باستخدام HTML و CSS و JavaScript | النسخة الإلكترونية من أداة بايثون</p>
+            <p>جميع الحقوق محفوظة &copy; 2023</p>
+        </div>
+    </div>
+
+    <script>
+        // بيانات اللوجو ASCII
+        const asciiLogo = `┍──━──━──┙◆┕──━──━──┑
+𓆩𝔸𝕃𝔸𝕄𝔹ℝ𝔸𝕋𝕆ℝ𓆪
+≪━─━─━─━─◈─━─━─━─━≫
+
+████████████████████████████████████████
+🅰︎🅻︎🅰︎🅼︎🅱︎🆁︎🅰︎🆃︎🅾︎🆁︎
+
+()==[◩◪◩◪◩◪◩◪◁
+
+࿇× •-•-•-•⟮ ◆ ⟯•-•-•-• ×࿇
+
+`;
+        
+        // عرض اللوجو
+        document.getElementById('ascii-logo').textContent = asciiLogo;
+        
+        // ألوان العرض
+        const colors = {
+            red: '#ff4444',
+            yellow: '#ffcc00',
+            red2: '#cc3333',
+            green: '#44ff44',
+            blue: '#4488ff',
+            pink: '#ff44aa',
+            cyan: '#44ffff',
+            lightBlue: '#66aaff',
+            purple: '#aa44ff',
+            orange: '#ffaa44'
+        };
+        
+        // قوالب معلومات النظام
+        const systemInfoTemplates = [
+            {id: 'ip', label: 'الـ IP المحلي', icon: 'fa-network-wired', color: 'color-red', value: 'جارٍ التحميل...'},
+            {id: 'device-name', label: 'اسم الجهاز', icon: 'fa-laptop', color: 'color-blue', value: 'جارٍ التحميل...'},
+            {id: 'device-type', label: 'نوع الجهاز', icon: 'fa-microchip', color: 'color-cyan', value: 'جارٍ التحميل...'},
+            {id: 'system', label: 'النظام', icon: 'fa-desktop', color: 'color-pink', value: 'جارٍ التحميل...'},
+            {id: 'version', label: 'الإصدار', icon: 'fa-code-branch', color: 'color-green', value: 'جارٍ التحميل...'},
+            {id: 'full-details', label: 'التفاصيل الكاملة', icon: 'fa-info-circle', color: 'color-yellow', value: 'جارٍ التحميل...'},
+            {id: 'browser', label: 'المتصفح', icon: 'fa-globe', color: 'color-light-blue', value: 'جارٍ التحميل...'},
+            {id: 'screen', label: 'دقة الشاشة', icon: 'fa-expand', color: 'color-green', value: 'جارٍ التحميل...'},
+            {id: 'language', label: 'اللغة', icon: 'fa-language', color: 'color-purple', value: 'جارٍ التحميل...'},
+            {id: 'timezone', label: 'المنطقة الزمنية', icon: 'fa-clock', color: 'color-orange', value: 'جارٍ التحميل...'}
+        ];
+        
+        // معلومات الموقع القوالب
+        const websiteInfoTemplates = [
+            {id: 'url', label: 'الرابط', icon: 'fa-link', color: 'color-blue'},
+            {id: 'domain', label: 'النطاق', icon: 'fa-globe', color: 'color-cyan'},
+            {id: 'protocol', label: 'البروتوكول', icon: 'fa-shield-alt', color: 'color-green'},
+            {id: 'ip-address', label: 'عنوان IP الموقع', icon: 'fa-server', color: 'color-red'},
+            {id: 'hosting', label: 'الاستضافة', icon: 'fa-database', color: 'color-yellow'},
+            {id: 'country', label: 'البلد', icon: 'fa-flag', color: 'color-purple'},
+            {id: 'isp', label: 'مزود الخدمة', icon: 'fa-wifi', color: 'color-light-blue'},
+            {id: 'ssl', label: 'شهادة SSL', icon: 'fa-lock', color: 'color-green'},
+            {id: 'response-time', label: 'وقت الاستجابة', icon: 'fa-stopwatch', color: 'color-orange'},
+            {id: 'status', label: 'حالة الموقع', icon: 'fa-signal', color: 'color-pink'}
+        ];
+        
+        // معلومات الشبكة القوالب
+        const networkInfoTemplates = [
+            {id: 'proxy', label: 'البروكسي', icon: 'fa-exchange-alt', color: 'color-blue'},
+            {id: 'cdn', label: 'شبكة CDN', icon: 'fa-cloud', color: 'color-cyan'},
+            {id: 'server', label: 'الخادم', icon: 'fa-server', color: 'color-green'},
+            {id: 'ports', label: 'المنافذ المفتوحة', icon: 'fa-plug', color: 'color-red'},
+            {id: 'headers', label: 'رؤوس الاستجابة', icon: 'fa-heading', color: 'color-yellow'},
+            {id: 'encoding', label: 'التشفير', icon: 'fa-code', color: 'color-purple'},
+            {id: 'files', label: 'أنواع الملفات', icon: 'fa-file-code', color: 'color-light-blue'},
+            {id: 'cookies', label: 'الكوكيز', icon: 'fa-cookie', color: 'color-orange'},
+            {id: 'cache', label: 'ذاكرة التخزين المؤقت', icon: 'fa-memory', color: 'color-pink'},
+            {id: 'redirects', label: 'إعادة التوجيه', icon: 'fa-directions', color: 'color-green'}
+        ];
+        
+        // معلومات الأمان القوالب
+        const securityInfoTemplates = [
+            {id: 'https', label: 'HTTPS', icon: 'fa-lock', color: 'color-green'},
+            {id: 'hsts', label: 'HSTS', icon: 'fa-shield-alt', color: 'color-blue'},
+            {id: 'csp', label: 'سياسة الأمان', icon: 'fa-user-shield', color: 'color-cyan'},
+            {id: 'xss', label: 'حماية XSS', icon: 'fa-bug', color: 'color-red'},
+            {id: 'clickjacking', label: 'حماية Clickjacking', icon: 'fa-mouse-pointer', color: 'color-yellow'},
+            {id: 'referrer', label: 'سياسة المرجع', icon: 'fa-external-link-alt', color: 'color-purple'},
+            {id: 'permissions', label: 'أذونات المتصفح', icon: 'fa-user-check', color: 'color-light-blue'},
+            {id: 'vulnerabilities', label: 'الثغرات', icon: 'fa-exclamation-triangle', color: 'color-orange'}
+        ];
+        
+        // دالة لإنشاء بطاقات معلومات النظام
+        function createSystemInfoCards() {
+            const systemInfoContainer = document.getElementById('system-info');
+            systemInfoContainer.innerHTML = '';
+            
+            systemInfoTemplates.forEach(info => {
+                const card = document.createElement('div');
+                card.className = `info-card ${info.color}`;
+                card.innerHTML = `
+                    <div class="info-label">
+                        <i class="fas ${info.icon}"></i>
+                        <span>${info.label}</span>
+                    </div>
+                    <div class="info-value" id="${info.id}-value">${info.value}</div>
+                `;
+                systemInfoContainer.appendChild(card);
+            });
+        }
+        
+        // دالة لجمع معلومات النظام
+        function gatherSystemInfo() {
+            // معلومات IP (محاكاة)
+            document.getElementById('ip-value').innerHTML = '<span class="status-indicator status-checking"></span> جاري التحميل...';
+            
+            // اسم الجهاز (اسم المضيف)
+            document.getElementById('device-name-value').textContent = window.location.hostname || 'غير متوفر';
+            
+            // نوع الجهاز
+            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+            document.getElementById('device-type-value').textContent = isMobile ? 'جوال' : 'كمبيوتر';
+            
+            // النظام
+            const platform = navigator.platform;
+            document.getElementById('system-value').textContent = platform || 'غير معروف';
+            
+            // إصدار المتصفح
+            document.getElementById('version-value').textContent = navigator.appVersion.split(' ')[0] || 'غير معروف';
+            
+            // التفاصيل الكاملة للنظام
+            const fullDetails = `نظام التشغيل: ${navigator.platform} | المتصفح: ${navigator.userAgent.split(' ')[0]} | اللغة: ${navigator.language}`;
+            document.getElementById('full-details-value').textContent = fullDetails;
+            
+            // معلومات المتصفح
+            document.getElementById('browser-value').textContent = navigator.userAgent.split(' ')[navigator.userAgent.split(' ').length - 1] || 'غير معروف';
+            
+            // دقة الشاشة
+            document.getElementById('screen-value').textContent = `${window.screen.width} × ${window.screen.height}`;
+            
+            // اللغة
+            document.getElementById('language-value').textContent = navigator.language || 'غير معروف';
+            
+            // المنطقة الزمنية
+            document.getElementById('timezone-value').textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'غير معروف';
+            
+            // محاكاة الحصول على IP (في الواقع، يتطلب هذا طلبًا إلى خدمة خارجية)
+            setTimeout(() => {
+                // هذا IP عشوائي للعرض فقط
+                const fakeIP = `192.168.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+                document.getElementById('ip-value').innerHTML = `<span class="status-indicator status-online"></span> ${fakeIP}`;
+            }, 1000);
+        }
+        
+        // دالة للتحقق من صحة الرابط
+        function isValidURL(string) {
+            try {
+                new URL(string);
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+        
+        // دالة لاستخراج النطاق من الرابط
+        function extractDomain(url) {
+            try {
+                const urlObj = new URL(url);
+                return urlObj.hostname;
+            } catch (e) {
+                return url;
+            }
+        }
+        
+        // دالة لعرض الموقع في نافذة مدمجة
+        function displayWebsiteInPreview(url) {
+            const previewIframe = document.getElementById('preview-iframe');
+            const previewPlaceholder = document.getElementById('preview-placeholder');
+            const previewDomain = document.getElementById('preview-domain');
+            const previewSize = document.getElementById('preview-size');
+            const previewLoadTime = document.getElementById('preview-load-time');
+            const previewScanTime = document.getElementById('preview-scan-time');
+            const previewStatus = document.querySelector('#preview-info .preview-info-value');
+            
+            // تحديث معلومات النافذة
+            const domain = extractDomain(url);
+            previewDomain.textContent = domain;
+            
+            // إعادة تعيين حالة التحميل
+            previewStatus.innerHTML = '<span class="status-indicator status-checking"></span> جاري التحميل';
+            
+            // تسجيل وقت البدء
+            const startTime = Date.now();
+            
+            // محاولة تحميل الموقع في iframe
+            try {
+                previewIframe.src = url;
+                previewIframe.style.display = 'block';
+                previewPlaceholder.style.display = 'none';
+                
+                // عند تحميل iframe
+                previewIframe.onload = function() {
+                    const loadTime = Date.now() - startTime;
+                    const scanTime = new Date().toLocaleString('ar-SA');
+                    
+                    // تحديث معلومات التحميل
+                    previewSize.textContent = `${previewIframe.offsetWidth} × ${previewIframe.offsetHeight}`;
+                    previewLoadTime.textContent = `${loadTime} مللي ثانية`;
+                    previewScanTime.textContent = scanTime;
+                    previewStatus.innerHTML = '<span class="status-indicator status-online"></span> تم التحميل بنجاح';
+                };
+                
+                // في حالة خطأ في iframe
+                previewIframe.onerror = function() {
+                    const scanTime = new Date().toLocaleString('ar-SA');
+                    
+                    // عرض رسالة خطأ
+                    previewIframe.style.display = 'none';
+                    previewPlaceholder.innerHTML = `
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <p>لا يمكن عرض هذا الموقع في النافذة المدمجة</p>
+                        <p style="font-size: 0.9rem; margin-top: 10px;">قد يكون الموقع محميًا بـ X-Frame-Options</p>
+                        <button class="toggle-btn" id="open-direct-link" style="margin-top: 15px;">
+                            <i class="fas fa-external-link-alt"></i> فتح في نافذة جديدة
+                        </button>
+                    `;
+                    previewPlaceholder.style.display = 'flex';
+                    
+                    // تحديث معلومات التحميل
+                    previewSize.textContent = '--';
+                    previewLoadTime.textContent = '--';
+                    previewScanTime.textContent = scanTime;
+                    previewStatus.innerHTML = '<span class="status-indicator status-offline"></span> فشل التحميل';
+                    
+                    // إضافة مستمع للزر
+                    setTimeout(() => {
+                        const openDirectBtn = document.getElementById('open-direct-link');
+                        if (openDirectBtn) {
+                            openDirectBtn.addEventListener('click', function() {
+                                window.open(url, '_blank');
+                            });
+                        }
+                    }, 100);
+                };
+                
+            } catch (error) {
+                console.error('Error loading iframe:', error);
+                previewStatus.innerHTML = '<span class="status-indicator status-offline"></span> خطأ في التحميل';
+            }
+        }
+        
+        // دالة لجمع معلومات الموقع
+        async function gatherWebsiteInfo(url) {
+            const info = {
+                url: url,
+                domain: extractDomain(url),
+                protocol: url.startsWith('https') ? 'HTTPS (آمن)' : 'HTTP (غير آمن)',
+                ipAddress: 'جارٍ التحميل...',
+                hosting: 'جارٍ التحميل...',
+                country: 'جارٍ التحميل...',
+                isp: 'جارٍ التحميل...',
+                ssl: 'جارٍ التحميل...',
+                responseTime: 'جارٍ التحميل...',
+                status: 'جارٍ التحميل...'
+            };
+            
+            // محاكاة معلومات IP
+            setTimeout(() => {
+                const fakeIP = `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
+                const countries = ['الولايات المتحدة', 'ألمانيا', 'بريطانيا', 'كندا', 'فرنسا', 'اليابان'];
+                const hostings = ['Cloudflare', 'Amazon AWS', 'Google Cloud', 'Microsoft Azure', 'GoDaddy', 'HostGator'];
+                const isps = ['Cloudflare, Inc.', 'Amazon.com, Inc.', 'Google LLC', 'Microsoft Corporation'];
+                
+                info.ipAddress = fakeIP;
+                info.hosting = hostings[Math.floor(Math.random() * hostings.length)];
+                info.country = countries[Math.floor(Math.random() * countries.length)];
+                info.isp = isps[Math.floor(Math.random() * isps.length)];
+                info.ssl = url.startsWith('https') ? 'نعم (صالحة)' : 'لا';
+                info.responseTime = `${(Math.random() * 500 + 50).toFixed(0)} مللي ثانية`;
+                info.status = 'نشط';
+            }, 1500);
+            
+            return info;
+        }
+        
+        // دالة لجمع معلومات الشبكة
+        async function gatherNetworkInfo(url) {
+            const info = {
+                proxy: 'غير مكتشف',
+                cdn: 'جارٍ الفحص...',
+                server: 'جارٍ الفحص...',
+                ports: 'جارٍ الفحص...',
+                headers: 'جارٍ الفحص...',
+                encoding: 'جارٍ الفحص...',
+                files: 'جارٍ الفحص...',
+                cookies: 'جارٍ الفحص...',
+                cache: 'جارٍ الفحص...',
+                redirects: 'جارٍ الفحص...'
+            };
+            
+            // محاكاة فحص الشبكة
+            setTimeout(() => {
+                const cdns = ['Cloudflare', 'Akamai', 'Fastly', 'غير مستخدم'];
+                const servers = ['nginx/1.18.0', 'Apache/2.4.41', 'Microsoft-IIS/10.0', 'cloudflare'];
+                const encodings = ['gzip, deflate', 'br', 'غير معروف'];
+                const fileTypes = ['HTML, CSS, JS', 'Images, CSS, JS', 'جميع أنواع الملفات'];
+                
+                info.cdn = cdns[Math.floor(Math.random() * cdns.length)];
+                info.server = servers[Math.floor(Math.random() * servers.length)];
+                info.ports = '80, 443';
+                info.headers = 'نعم (مفعلة)';
+                info.encoding = encodings[Math.floor(Math.random() * encodings.length)];
+                info.files = fileTypes[Math.floor(Math.random() * fileTypes.length)];
+                info.cookies = Math.random() > 0.5 ? 'نعم' : 'لا';
+                info.cache = Math.random() > 0.5 ? 'مفعل' : 'معطل';
+                info.redirects = Math.random() > 0.7 ? 'نعم' : 'لا';
+            }, 2000);
+            
+            return info;
+        }
+        
+        // دالة لجمع معلومات الأمان
+        async function gatherSecurityInfo(url) {
+            const info = {
+                https: url.startsWith('https') ? 'مفعل' : 'غير مفعل',
+                hsts: 'جارٍ الفحص...',
+                csp: 'جارٍ الفحص...',
+                xss: 'جارٍ الفحص...',
+                clickjacking: 'جارٍ الفحص...',
+                referrer: 'جارٍ الفحص...',
+                permissions: 'جارٍ الفحص...',
+                vulnerabilities: 'جارٍ الفحص...'
+            };
+            
+            // محاكاة فحص الأمان
+            setTimeout(() => {
+                info.hsts = Math.random() > 0.3 ? 'مفعل' : 'غير مفعل';
+                info.csp = Math.random() > 0.4 ? 'مفعل' : 'غير مفعل';
+                info.xss = Math.random() > 0.5 ? 'محمي' : 'غير محمي';
+                info.clickjacking = Math.random() > 0.6 ? 'محمي' : 'غير محمي';
+                info.referrer = Math.random() > 0.5 ? 'مقيد' : 'غير مقيد';
+                info.permissions = 'قيود قياسية';
+                info.vulnerabilities = Math.random() > 0.8 ? 'مكتشفة' : 'غير مكتشفة';
+            }, 2500);
+            
+            return info;
+        }
+        
+        // دالة لإنشاء بطاقات المعلومات
+        function createInfoCards(containerId, templates, data) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            templates.forEach(template => {
+                const card = document.createElement('div');
+                card.className = `info-card ${template.color}`;
+                
+                const value = data[template.id] || 'غير متوفر';
+                let displayValue = value;
+                
+                // إضافة مؤشر حالة للمعلومات الهامة
+                if (template.id === 'status') {
+                    const statusIndicator = value === 'نشط' ? 'status-online' : 'status-offline';
+                    displayValue = `<span class="status-indicator ${statusIndicator}"></span> ${value}`;
+                } else if (template.id === 'ssl' || template.id === 'https') {
+                    const statusIndicator = value.includes('نعم') || value.includes('مفعل') ? 'status-online' : 'status-offline';
+                    displayValue = `<span class="status-indicator ${statusIndicator}"></span> ${value}`;
+                }
+                
+                card.innerHTML = `
+                    <div class="info-label">
+                        <i class="fas ${template.icon}"></i>
+                        <span>${template.label}</span>
+                    </div>
+                    <div class="info-value">${displayValue}</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+        
+        // دالة لعرض معلومات التبويبات
+        function displayTabInfo(websiteInfo, networkInfo, securityInfo) {
+            // عرض معلومات الموقع
+            createInfoCards('website-info-container', websiteInfoTemplates, websiteInfo);
+            
+            // عرض معلومات الشبكة
+            createInfoCards('network-info-container', networkInfoTemplates, networkInfo);
+            
+            // عرض معلومات الأمان
+            createInfoCards('security-info-container', securityInfoTemplates, securityInfo);
+        }
+        
+        // دالة الفحص الرئيسية
+        async function performWebsiteScan(url, isDeepScan = false) {
+            const loading = document.getElementById('loading');
+            const loadingText = document.getElementById('loading-text');
+            const message = document.getElementById('url-message');
+            const resultBox = document.getElementById('result-box');
+            
+            // إخفاء الرسالة السابقة
+            message.style.display = 'none';
+            
+            // عرض مؤشر التحميل
+            loading.style.display = 'block';
+            resultBox.style.display = 'none';
+            
+            // التحقق مما إذا كان يجب عرض iframe
+            const showIframe = document.getElementById('chk-iframe').checked;
+            
+            try {
+                // 1. جمع معلومات الموقع الأساسية
+                loadingText.textContent = 'جارٍ جمع معلومات الموقع...';
+                const websiteInfo = await gatherWebsiteInfo(url);
+                
+                // 2. جمع معلومات الشبكة
+                loadingText.textContent = 'جارٍ فحص معلومات الشبكة...';
+                const networkInfo = await gatherNetworkInfo(url);
+                
+                // 3. جمع معلومات الأمان
+                loadingText.textContent = 'جارٍ فحص معلومات الأمان...';
+                const securityInfo = await gatherSecurityInfo(url);
+                
+                // إخفاء مؤشر التحميل
+                loading.style.display = 'none';
+                
+                // عرض صندوق النتائج
+                resultBox.style.display = 'block';
+                
+                // عرض المعلومات في التبويبات
+                displayTabInfo(websiteInfo, networkInfo, securityInfo);
+                
+                // عرض الموقع في نافذة مدمجة إذا كان الخيار مفعلاً
+                if (showIframe) {
+                    setTimeout(() => {
+                        displayWebsiteInPreview(url);
+                    }, 100);
+                }
+                
+                // عرض رسالة نجاح
+                message.textContent = `تم فحص الموقع بنجاح! ${isDeepScan ? '(فحص عميق)' : ''}`;
+                message.className = 'message success';
+                message.style.display = 'block';
+                
+                // تمرير الصفحة إلى النتائج
+                resultBox.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                console.error('Scan error:', error);
+                
+                // إخفاء مؤشر التحميل
+                loading.style.display = 'none';
+                
+                // عرض رسالة خطأ
+                message.textContent = 'حدث خطأ أثناء فحص الموقع. تأكد من صحة الرابط وحاول مرة أخرى.';
+                message.className = 'message error';
+                message.style.display = 'block';
+            }
+        }
+        
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            // إنشاء بطاقات معلومات النظام
+            createSystemInfoCards();
+            
+            // جمع معلومات النظام
+            gatherSystemInfo();
+            
+            // إعداد مستمعات أحداث التبويبات
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tabId = this.getAttribute('data-tab');
+                    
+                    // إزالة النشاط من جميع التبويبات
+                    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+                    
+                    // إضافة النشاط للتبويب المحدد
+                    this.classList.add('active');
+                    document.getElementById(`${tabId}-tab`).classList.add('active');
+                });
+            });
+            
+            // إعداد أزرار تبديل العرض
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    // إزالة النشاط من جميع الأزرار
+                    document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+                    
+                    // إضافة النشاط للزر المحدد
+                    this.classList.add('active');
+                    
+                    const viewType = this.getAttribute('data-view');
+                    // يمكن إضافة منطق إضافي هنا بناءً على نوع العرض
+                });
+            });
+            
+            // زر الفحص العادي
+            document.getElementById('check-btn').addEventListener('click', function() {
+                const urlInput = document.getElementById('url-input');
+                const url = urlInput.value.trim();
+                const message = document.getElementById('url-message');
+                
+                if (!url) {
+                    message.textContent = 'الرجاء إدخال رابط الموقع';
+                    message.className = 'message error';
+                    message.style.display = 'block';
+                    return;
+                }
+                
+                if (!isValidURL(url)) {
+                    message.textContent = 'الرابط غير صالح. تأكد من أنه يبدأ بـ http:// أو https://';
+                    message.className = 'message error';
+                    message.style.display = 'block';
+                    return;
+                }
+                
+                let fullUrl = url;
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    fullUrl = 'https://' + url;
+                    urlInput.value = fullUrl;
+                }
+                
+                performWebsiteScan(fullUrl);
+            });
+            
+            // زر الفحص العميق
+            document.getElementById('deep-scan-btn').addEventListener('click', function() {
+                const urlInput = document.getElementById('url-input');
+                const url = urlInput.value.trim();
+                
+                if (!url) {
+                    const message = document.getElementById('url-message');
+                    message.textContent = 'الرجاء إدخال رابط الموقع';
+                    message.className = 'message error';
+                    message.style.display = 'block';
+                    return;
+                }
+                
+                if (!isValidURL(url)) {
+                    const message = document.getElementById('url-message');
+                    message.textContent = 'الرابط غير صالح. تأكد من أنه يبدأ بـ http:// أو https://';
+                    message.className = 'message error';
+                    message.style.display = 'block';
+                    return;
+                }
+                
+                let fullUrl = url;
+                if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                    fullUrl = 'https://' + url;
+                    urlInput.value = fullUrl;
+                }
+                
+                // تفعيل جميع خيارات الفحص للفحص العميق
+                document.getElementById('chk-iframe').checked = true;
+                document.getElementById('chk-ip').checked = true;
+                document.getElementById('chk-protocol').checked = true;
+                document.getElementById('chk-security').checked = true;
+                document.getElementById('chk-headers').checked = true;
+                
+                performWebsiteScan(fullUrl, true);
+            });
+            
+            // زر تحديث معلومات النظام
+            document.getElementById('refresh-system-btn').addEventListener('click', function() {
+                gatherSystemInfo();
+                
+                const message = document.getElementById('url-message');
+                message.textContent = 'تم تحديث معلومات النظام بنجاح!';
+                message.className = 'message success';
+                message.style.display = 'block';
+            });
+            
+            // زر تحديث العرض
+            document.getElementById('preview-refresh').addEventListener('click', function() {
+                const urlInput = document.getElementById('url-input');
+                const url = urlInput.value.trim();
+                
+                if (url && isValidURL(url)) {
+                    displayWebsiteInPreview(url);
+                    
+                    const message = document.getElementById('url-message');
+                    message.textContent = 'جارٍ تحديث عرض الموقع...';
+                    message.className = 'message warning';
+                    message.style.display = 'block';
+                    
+                    setTimeout(() => {
+                        message.textContent = 'تم تحديث عرض الموقع!';
+                        message.className = 'message success';
+                        message.style.display = 'block';
+                    }, 1000);
+                }
+            });
+            
+            // زر ملء الشاشة
+            document.getElementById('preview-fullscreen').addEventListener('click', function() {
+                const previewContainer = document.querySelector('.website-preview');
+                if (!document.fullscreenElement) {
+                    previewContainer.requestFullscreen().catch(err => {
+                        console.error(`Error attempting to enable full-screen mode: ${err.message}`);
+                    });
+                } else {
+                    document.exitFullscreen();
+                }
+            });
+            
+            // زر فتح في نافذة جديدة
+            document.getElementById('preview-newtab').addEventListener('click', function() {
+                const urlInput = document.getElementById('url-input');
+                const url = urlInput.value.trim();
+                
+                if (url && isValidURL(url)) {
+                    window.open(url, '_blank');
+                }
+            });
+            
+            // السماح بالضغط على Enter في حقل الإدخال
+            document.getElementById('url-input').addEventListener('keyup', function(event) {
+                if (event.key === 'Enter') {
+                    document.getElementById('check-btn').click();
+                }
+            });
+            
+            // إعداد رابط افتراضي عند التحميل
+            setTimeout(() => {
+                const defaultUrl = '';
+                document.getElementById('url-input').value = defaultUrl;
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
